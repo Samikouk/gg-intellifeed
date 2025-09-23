@@ -2,14 +2,12 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { GEMINI_MODEL } from '../constants';
 
-if (!process.env.API_KEY) {
-    console.warn("API_KEY environment variable not set. Using a placeholder. AI features will not work.");
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "YOUR_API_KEY_HERE" });
+// FIX: Per coding guidelines, the API key is exclusively from `process.env.API_KEY` and is assumed to be present.
+// The fallback API key and warning have been removed.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const summarizeArticleContent = async (title: string, content: string): Promise<string> => {
-    if (!process.env.API_KEY) return "AI features disabled. API key is missing.";
+    // FIX: Removed check for process.env.API_KEY as it's assumed to be present per guidelines.
     try {
         const prompt = `Please provide a concise summary of the following article in 3-4 bullet points.
         Article Title: "${title}"
@@ -28,9 +26,7 @@ export const summarizeArticleContent = async (title: string, content: string): P
 };
 
 export const analyzeFeedContent = async (feedXmlContent: string): Promise<{ category: string; industry:string; }> => {
-    if (!process.env.API_KEY) {
-        return { category: 'Uncategorized', industry: 'General' };
-    }
+    // FIX: Removed check for process.env.API_KEY as it's assumed to be present per guidelines.
     try {
         // Extract key info to keep the prompt concise
         const parser = new DOMParser();

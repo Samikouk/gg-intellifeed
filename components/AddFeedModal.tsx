@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import type { Feed } from '../types';
 import { analyzeFeedContent } from '../services/geminiService';
@@ -61,6 +60,7 @@ const AddFeedModal: React.FC<AddFeedModalProps> = ({ onClose, onAddFeed, existin
         title: feedTitle,
         category: analysis.category,
         industry: analysis.industry,
+        isFavorite: false,
       });
     }
   };

@@ -7,6 +7,8 @@ interface FeedListProps {
   articles: Article[];
   isLoading: boolean;
   onSummarize: (article: Article) => void;
+  bookmarkedArticleIds: string[];
+  onToggleBookmark: (articleId: string) => void;
 }
 
 const SkeletonCard: React.FC = () => (
@@ -23,7 +25,7 @@ const SkeletonCard: React.FC = () => (
   </div>
 );
 
-const FeedList: React.FC<FeedListProps> = ({ articles, isLoading, onSummarize }) => {
+const FeedList: React.FC<FeedListProps> = ({ articles, isLoading, onSummarize, bookmarkedArticleIds, onToggleBookmark }) => {
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -36,7 +38,7 @@ const FeedList: React.FC<FeedListProps> = ({ articles, isLoading, onSummarize })
     return (
       <div className="text-center py-16 bg-white dark:bg-slate-800 rounded-lg shadow">
         <h2 className="text-xl font-semibold">No articles found.</h2>
-        <p className="text-slate-500 dark:text-slate-400 mt-2">Try adding a new feed or adjusting your filters.</p>
+        <p className="text-slate-500 dark:text-slate-400 mt-2">Try adding a new feed, adjusting your filters, or checking your bookmarks.</p>
       </div>
     );
   }
@@ -44,7 +46,13 @@ const FeedList: React.FC<FeedListProps> = ({ articles, isLoading, onSummarize })
   return (
     <div className="space-y-4">
       {articles.map(article => (
-        <ArticleCard key={article.id} article={article} onSummarize={onSummarize} />
+        <ArticleCard 
+          key={article.id} 
+          article={article} 
+          onSummarize={onSummarize} 
+          isBookmarked={bookmarkedArticleIds.includes(article.id)}
+          onToggleBookmark={onToggleBookmark} 
+        />
       ))}
     </div>
   );

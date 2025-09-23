@@ -6,6 +6,7 @@ export interface Feed {
   title: string;
   category: string;
   industry: string;
+  isFavorite?: boolean;
 }
 
 export interface Article {

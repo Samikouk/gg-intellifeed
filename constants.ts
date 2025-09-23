@@ -1,4 +1,3 @@
-
 import type { Feed } from './types';
 
 export const CORS_PROXY_URL = 'https://api.allorigins.win/raw?url=';
@@ -10,20 +9,23 @@ export const DEFAULT_FEEDS: Feed[] = [
     url: 'https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml',
     title: 'NYT Technology',
     category: 'News',
-    industry: 'Technology'
+    industry: 'Technology',
+    isFavorite: true,
   },
   {
     id: '2',
     url: 'https://feeds.wired.com/wired/index',
     title: 'Wired',
     category: 'Magazine',
-    industry: 'Technology'
+    industry: 'Technology',
+    isFavorite: false,
   },
   {
     id: '3',
     url: 'https://techcrunch.com/feed/',
     title: 'TechCrunch',
     category: 'Blog',
-    industry: 'Startups'
+    industry: 'Startups',
+    isFavorite: false,
   }
 ];
