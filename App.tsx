@@ -180,37 +180,38 @@ const App: React.FC = () => {
     setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
   };
 
-  // FIX: Replaced the switch statement with a series of if statements.
-  // This helps TypeScript correctly narrow the `modal` state's type within each
-  // conditional block, resolving errors when accessing `modal.data`.
+  // FIX: Replaced the if statement chain with a switch statement for modal rendering.
+  // This is a more robust way to handle discriminated unions and ensures
+  // TypeScript can correctly narrow the `modal` state's type, resolving
+  // potential issues with accessing `modal.data`.
   const renderModal = () => {
-    if (modal.type === 'addFeed') {
-      return (
-        <AddFeedModal
-          onClose={() => setModal({ type: null })}
-          onAddFeed={handleAddFeed}
-          existingFeedUrls={feeds.map(f => f.url)}
-        />
-      );
+    switch (modal.type) {
+      case 'addFeed':
+        return (
+          <AddFeedModal
+            onClose={() => setModal({ type: null })}
+            onAddFeed={handleAddFeed}
+            existingFeedUrls={feeds.map(f => f.url)}
+          />
+        );
+      case 'summary':
+        return (
+          <SummaryModal
+            onClose={() => setModal({ type: null })}
+            data={modal.data}
+          />
+        );
+      case 'editFeed':
+        return (
+          <EditFeedModal
+            feed={modal.data}
+            onClose={() => setModal({ type: null })}
+            onSave={handleUpdateFeed}
+          />
+        );
+      default:
+        return null;
     }
-    if (modal.type === 'summary') {
-      return (
-        <SummaryModal
-          onClose={() => setModal({ type: null })}
-          data={modal.data}
-        />
-      );
-    }
-    if (modal.type === 'editFeed') {
-      return (
-        <EditFeedModal
-          feed={modal.data}
-          onClose={() => setModal({ type: null })}
-          onSave={handleUpdateFeed}
-        />
-      );
-    }
-    return null;
   };
 
   return (
